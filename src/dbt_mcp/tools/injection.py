@@ -9,7 +9,7 @@ R = TypeVar("R")
 class AdaptError(TypeError): ...
 
 
-def adapt_with_mapper[R](
+def adapt_with_mapper(
     func: Callable[..., R], mapper: Callable[..., Any]
 ) -> Callable[..., R]:
     """
@@ -105,7 +105,7 @@ def adapt_with_mapper[R](
         return wrapper
 
 
-def adapt_with_mappers[R](
+def adapt_with_mappers(
     func: Callable[..., R],
     mappers: Iterable[Callable[..., Any]],
 ) -> Callable[..., R]:

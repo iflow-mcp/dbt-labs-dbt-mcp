@@ -1,11 +1,10 @@
 [project]
-name = "dbt-mcp"
+name = "iflow-mcp_dbt-labs-dbt-mcp"
 description = "A MCP (Model Context Protocol) server for interacting with dbt resources."
 authors = [{ name = "dbt Labs" }]
 readme = "README.md"
 license = { file = "LICENSE" }
-# until pyarrow releases wheels for 3.14 https://github.com/apache/arrow/issues/47438
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.11"
 dynamic = ["version"]
 keywords = [
   "dbt",
@@ -69,6 +68,9 @@ dbt-mcp = "dbt_mcp.main:main"
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dbt_mcp"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src/dbt_mcp/**/*", "README.md", "LICENSE"]

@@ -2,7 +2,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
 from functools import partial
-from typing import Any
+from typing import Any, Generic, TypeVar
 
 from mcp.server.fastmcp.tools.base import Tool
 from mcp.types import ToolAnnotations
@@ -10,9 +10,11 @@ from mcp.types import ToolAnnotations
 from dbt_mcp.tools.injection import adapt_with_mapper
 from dbt_mcp.tools.tool_names import ToolName
 
+NameEnum = TypeVar("NameEnum", bound=Enum)
+
 
 @dataclass
-class GenericToolDefinition[NameEnum: Enum]:
+class GenericToolDefinition(Generic[NameEnum]):
     fn: Callable[..., Any]
     description: str
     name_enum: type[NameEnum]
@@ -58,7 +60,7 @@ class ToolDefinition(GenericToolDefinition[ToolName]):
     name_enum: type[ToolName] = ToolName
 
 
-def generic_dbt_mcp_tool[NameEnum: Enum](
+def generic_dbt_mcp_tool(
     description: str,
     name_enum: type[NameEnum],
     name: str | None = None,

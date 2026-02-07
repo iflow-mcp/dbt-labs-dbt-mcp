@@ -17,7 +17,7 @@ from dbt_mcp.telemetry.logging import configure_logging
 from dbt_mcp.tools.tool_names import ToolName
 from dbt_mcp.tools.toolsets import Toolset
 
-PACKAGE_NAME = "dbt-mcp"
+PACKAGE_NAME = "iflow-mcp_dbt-labs-dbt-mcp"
 
 TOOLSET_TO_DISABLE_ATTR = {
     Toolset.SEMANTIC_LAYER: "disable_semantic_layer",

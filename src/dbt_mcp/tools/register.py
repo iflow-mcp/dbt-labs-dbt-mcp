@@ -1,6 +1,7 @@
 import logging
 from collections.abc import Sequence
 from enum import Enum
+from typing import TypeVar
 
 from mcp.server.fastmcp import FastMCP
 
@@ -10,8 +11,10 @@ from dbt_mcp.tools.toolsets import TOOL_TO_TOOLSET, Toolset
 
 logger = logging.getLogger(__name__)
 
+NameEnum = TypeVar("NameEnum", bound=Enum)
 
-def should_register_tool[NameEnum: Enum](
+
+def should_register_tool(
     tool_name: NameEnum,
     enabled_tools: set[NameEnum] | None,
     disabled_tools: set[NameEnum],
@@ -85,7 +88,7 @@ def register_tools(
     )
 
 
-def generic_register_tools[NameEnum: Enum](
+def generic_register_tools(
     dbt_mcp: FastMCP,
     tool_definitions: Sequence[GenericToolDefinition[NameEnum]],
     *,

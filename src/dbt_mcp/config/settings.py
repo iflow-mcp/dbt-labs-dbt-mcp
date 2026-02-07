@@ -288,8 +288,9 @@ class DbtMcpSettings(BaseSettings):
         if cli_errors:
             object.__setattr__(self, "disable_dbt_cli", True)
             object.__setattr__(self, "disable_dbt_codegen", True)
+            error_str = '\n    '.join(cli_errors)
             logger.warning(
-                f"CLI features have been automatically disabled due to misconfigurations:\n    {'\n    '.join(cli_errors)}."
+                f"CLI features have been automatically disabled due to misconfigurations:\n    {error_str}."
             )
         return self
 

@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from typing import Generic, TypeVar
 
 from dbt_mcp.config.headers import (
     AdminApiHeadersProvider,
@@ -9,6 +10,8 @@ from dbt_mcp.config.headers import (
     SemanticLayerHeadersProvider,
 )
 from dbt_mcp.config.settings import CredentialsProvider
+
+ConfigType = TypeVar("ConfigType")
 
 
 @dataclass
@@ -44,7 +47,7 @@ class ProxiedToolConfig:
     headers_provider: ProxiedToolHeadersProvider
 
 
-class ConfigProvider[ConfigType](ABC):
+class ConfigProvider(ABC, Generic[ConfigType]):
     @abstractmethod
     async def get_config(self) -> ConfigType: ...
 
